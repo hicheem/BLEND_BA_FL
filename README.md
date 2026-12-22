@@ -194,11 +194,11 @@ differ slightly. `--set experiment.cudnn_benchmark=false` reduces this at some c
 
 ## Citation
 
-<!-- TODO before release: authors, venue, year and link of the accepted paper -->
 ```bibtex
 @article{blend,
   title  = {BLEND: Backdoor Learning via Ambiguity-DrivEN Triggers with Durable Persistence in Federated Learning},
-  author = {TODO},
-  year   = {TODO}
+  author = {Hichem Faraoun, Kassem Kallas, Mehdi Ben-Ghali, Gouenou Coatrieux, and Reda Bellafqira},
+  year   = {2026}
+  journal = {IEEE TRANSACTIONS ON ARTIFICIAL INTELLIGENCE}
 }
 ```
