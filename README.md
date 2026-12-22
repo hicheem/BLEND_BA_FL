@@ -202,8 +202,3 @@ differ slightly. `--set experiment.cudnn_benchmark=false` reduces this at some c
   year   = {TODO}
 }
 ```
-
-## Acknowledgement
-
-This is a compact version of our original research code, which was built on
-[Backdoors101](https://github.com/ebagdasa/backdoors101).
