@@ -1,0 +1,66 @@
+# BLEND on CIFAR-10 with ResNet-18. Every value can be overridden on the command
+# line, e.g. --set attack.feature_alignment=false
+
+experiment:
+  name: blend_cifar10             # results go to <results_root>/<name>
+  seed: 42
+  device: cuda                    # falls back to CPU when CUDA is not available
+  data_path: .data                # datasets are downloaded here on the first run
+  results_root: results
+  num_workers: 0                  # data-loading workers per client loader
+  cudnn_benchmark: true           # faster GPU math, but runs are not bit-for-bit reproducible
+  tensorboard: true               # write TensorBoard logs to <results_root>/<name>/tensorboard
+
+federated_learning:
+  num_clients: 100
+  clients_per_round: 10
+  num_rounds: 1000                # aggregation is uniform FedAvg
+
+data:
+  dataset: CIFAR10                # CIFAR10 | MNIST
+  iid: false
+  dirichlet_alpha: 0.5            # smaller = more heterogeneous (ignored when iid: true)
+
+model:
+  architecture: resnet18          # resnet18 | simplecnn (simplecnn: 28x28 images only)
+  learning_rate: 0.01
+  lr_gamma: 0.998                 # lr is multiplied by this factor every round
+  momentum: 0.9
+  weight_decay: 0.001
+  batch_size: 64
+  local_epochs: 2                 # benign clients
+
+attacker:
+  enabled: true
+  num_malicious_clients: 1        # ids are drawn at random; they take turns, at most one per round
+  target_label: 8
+  participation_probability: 0.20 # chance that a malicious client takes part in a round
+  start_round: 0                  # attack window (both ends included)
+  end_round: 500
+
+evaluation:
+  evaluate_every: 1
+  eval_batch_size: 256
+
+attack:
+  attacker_epochs: 4              # local epochs of the malicious client
+  finetune_poison_ratio: 0.5      # share of each batch that is poisoned in local training
+
+  # Trigger and mask
+  mask_alpha: 0.7                 # a in x' = (1 - a*m)*x + (a*m)*p
+  ambg_lr: 0.01                   # Adam learning rate for p and m
+  trigger_optimize_steps: 20      # passes over the local data per optimisation
+  trigger_reoptimize_each: 1      # re-optimise every N attack rounds (0 = only the first time)
+  opt_poison_ratio: 1.0           # share of each batch used to optimise the trigger
+
+  # Feature-alignment loss (needs real target-class samples)
+  feature_alignment: true         # false = disable it; also off when the client has no target sample
+  lambda_lfeat: 1.0               # weight (0 also disables it)
+  alignment_layer: intermediate   # early | intermediate | pre_classifier | a module name of the model
+
+  # Weights of the other loss terms
+  lambda_lcls: 1.0                # backdoor classification
+  beta_p: 1.0                     # pattern L1
+  beta_smooth: 0.8                # pattern total variation
+  gamma_m: 1.0                    # mask MSE to the corner patch
+  gamma_smooth: 0.8               # mask total variation

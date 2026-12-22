@@ -1,0 +1,7 @@
+torch==2.7.1
+torchvision==0.22.1
+numpy==2.3.1
+PyYAML==6.0.2
+tqdm==4.67.1
+tensorboard==2.20.0
+setuptools<81  # tensorboard 2.20 still needs pkg_resources, removed in newer versions
