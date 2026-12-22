@@ -27,13 +27,7 @@ $$\tilde{x} = (1 - \alpha\, m) \odot x + \alpha\, m \odot p$$
 
 ### Trigger objective
 
-$$
-\min_{p,\,\hat m}\;
-\lambda_{cls}\,\mathcal{L}_{cls}
-+ \lambda_{feat}\,\mathcal{L}_{feat}
-+ \beta_p \lVert p \rVert_1 + \beta_{s}\, TV(p)
-+ \gamma_m\, MSE(m, m_{patch}) + \gamma_{s}\, TV(m)
-$$
+$$\min_{p,\,\hat m} \lambda_{cls}\mathcal{L}_{cls} + \lambda_{feat}\mathcal{L}_{feat} + \beta_p \| p \|_1 + \beta_{s} TV(p) + \gamma_m MSE(m, m_{patch}) + \gamma_{s} TV(m)$$
 
 | Term | Role | Config key (`attack.`) |
 |---|---|---|
